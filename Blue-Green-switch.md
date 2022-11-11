@@ -77,7 +77,9 @@ paths:
   root:
     path: /
     serviceName: main-service
-    selector: # This is use to select the pod, on with one we add `app.kubernetes.io/instance: {{ applicationReleaseName }}
+    # This is use to select the pod, on with one we add:
+    # `app.kubernetes.io/instance: {{ applicationReleaseName }}
+    selector:
       app.kubernetes.io/component: main
       app.kubernetes.io/name: custom-feedback
 ```
