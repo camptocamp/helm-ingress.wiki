@@ -49,3 +49,35 @@ graph TD;
     S -.-> P1
     S -.-> P2
 ```
+
+For that we have:
+Ingress blue/green configuration
+```yaml
+hostsGroups:
+  - name: main
+    hosts:
+      - blue.app.camptocamp.com # or green.app.camptocamp.com
+
+paths:
+  root:
+    path: /
+    serviceName: blue-service # or green-service
+```
+And for the main ingress:
+```yaml
+createServices: true
+applicationReleaseName: blue # or greeen
+
+hostsGroups:
+  - name: main
+    hosts:
+      - app.com
+
+paths:
+  root:
+    path: /
+    serviceName: main-service
+    selector: # This is use to select the pod, on with one we add `app.kubernetes.io/instance: {{ applicationReleaseName }}
+      app.kubernetes.io/component: main
+      app.kubernetes.io/name: custom-feedback
+```
